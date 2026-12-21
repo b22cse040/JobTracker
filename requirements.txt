@@ -1,0 +1,18 @@
+# Model calls route through SlowBurn, which owns concurrency limiting,
+# retries, dollar budgeting and per-call cost accounting. It is installed
+# from a local checkout because the published release lags this project:
+#
+#   venv\Scripts\pip.exe install -e D:\Slowburn
+#
+slowburn
+litellm>=1.106
+pydantic>=2.0
+keyring>=24
+tqdm>=4.66
+
+# Mail access (mail/ module): IMAP uses the standard library; BeautifulSoup
+# converts HTML-only bodies to plain text.
+beautifulsoup4>=4.12
+
+# Charting for compare.py, which writes plots/ (see that script).
+matplotlib>=3.8

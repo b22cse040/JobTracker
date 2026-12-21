@@ -1,0 +1,684 @@
+{
+  "runs": [
+    {
+      "recorded_at": "2026-11-26T14:29:22+00:00",
+      "input": "40 mail(s) from INBOX over 30d",
+      "targets": [
+        {
+          "label": "GPT-6-Luna (Decisions)",
+          "model": "openai/gpt-6-luna",
+          "method": "decision",
+          "ok": true,
+          "error": null,
+          "runs": 1,
+          "seconds": 24.4408,
+          "mails": 40,
+          "relevant": 28,
+          "requests": 68,
+          "requests_per_mail": 1.7,
+          "input_tokens": 32373,
+          "output_tokens": 0,
+          "cost_usd": 0.003263399999999999
+        },
+        {
+          "label": "TypeSafe Jev (Decisions)",
+          "model": "typesafe/jev-latest",
+          "method": "decision",
+          "ok": true,
+          "error": null,
+          "runs": 1,
+          "seconds": 20.6577,
+          "mails": 40,
+          "relevant": 28,
+          "requests": 68,
+          "requests_per_mail": 1.7,
+          "input_tokens": 49314,
+          "output_tokens": 3616,
+          "cost_usd": 0.0020711879999999994
+        },
+        {
+          "label": "GPT-6-Luna (Generative)",
+          "model": "openai/gpt-6-luna",
+          "method": "generative",
+          "ok": true,
+          "error": null,
+          "runs": 1,
+          "seconds": 80.329,
+          "mails": 40,
+          "relevant": 27,
+          "requests": 67,
+          "requests_per_mail": 1.68,
+          "input_tokens": 30094,
+          "output_tokens": 2712,
+          "cost_usd": 0.004562349999999999
+        }
+      ],
+      "predictions": [
+        {
+          "label": "GPT-6-Luna (Decisions)",
+          "model": "openai/gpt-6-luna",
+          "method": "decision",
+          "ok": true,
+          "predictions": [
+            {
+              "mail_id": "158",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "157",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "156",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "155",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "154",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "153",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "152",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "151",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "150",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "149",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "148",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "147",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "146",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "145",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "144",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "143",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "142",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "141",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "140",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "139",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "138",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "137",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "136",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "135",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "134",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "133",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "132",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "131",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "130",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "129",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "128",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "127",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "126",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "125",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "124",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "123",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "122",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "121",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "120",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "119",
+              "is_relevant": true,
+              "status": "Communication"
+            }
+          ]
+        },
+        {
+          "label": "TypeSafe Jev (Decisions)",
+          "model": "typesafe/jev-latest",
+          "method": "decision",
+          "ok": true,
+          "predictions": [
+            {
+              "mail_id": "158",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "157",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "156",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "155",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "154",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "153",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "152",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "151",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "150",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "149",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "148",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "147",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "146",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "145",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "144",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "143",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "142",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "141",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "140",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "139",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "138",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "137",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "136",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "135",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "134",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "133",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "132",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "131",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "130",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "129",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "128",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "127",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "126",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "125",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "124",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "123",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "122",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "121",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "120",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "119",
+              "is_relevant": true,
+              "status": "Communication"
+            }
+          ]
+        },
+        {
+          "label": "GPT-6-Luna (Generative)",
+          "model": "openai/gpt-6-luna",
+          "method": "generative",
+          "ok": true,
+          "predictions": [
+            {
+              "mail_id": "158",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "157",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "156",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "155",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "154",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "153",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "152",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "151",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "150",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "149",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "148",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "147",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "146",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "145",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "144",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "143",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "142",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "141",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "140",
+              "is_relevant": true,
+              "status": "Communication"
+            },
+            {
+              "mail_id": "139",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "138",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "137",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "136",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "135",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "134",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "133",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "132",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "131",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "130",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "129",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "128",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "127",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "126",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "125",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "124",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "123",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "122",
+              "is_relevant": false,
+              "status": null
+            },
+            {
+              "mail_id": "121",
+              "is_relevant": true,
+              "status": "Rejection"
+            },
+            {
+              "mail_id": "120",
+              "is_relevant": true,
+              "status": "Applied"
+            },
+            {
+              "mail_id": "119",
+              "is_relevant": true,
+              "status": "Communication"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

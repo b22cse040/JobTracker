@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobtracker"
+version = "0.1.0"
+description = "Zero-shot job-application mail tracking over IMAP"
+requires-python = ">=3.11"
+dependencies = [
+    "litellm>=1.106",
+    "pydantic>=2.0",
+    "keyring>=24",
+    "tqdm>=4.66",
+    "beautifulsoup4>=4.12",
+    "matplotlib>=3.8",
+    # Installed from the local checkout, not PyPI:
+    #   pip install -e D:\Slowburn
+    # The published release is behind what this project needs.
+    "slowburn",
+]
+
+[project.scripts]
+jobt = "cli.main:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+# Loose top-level modules that live beside the packages in src/.
+py-modules = ["choice_backend", "extract", "lifecycle", "pipeline", "registry", "settings", "usage"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

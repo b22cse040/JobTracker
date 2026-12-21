@@ -1,0 +1,45 @@
+# Public docs only; architecture and internals notes stay local.
+# `docs/*` (not `docs/`) so git still descends and can re-include a file.
+docs/*
+!docs/SKILL.md
+!docs/registry.md
+
+# Exclude Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Exclude environment files. The registry replaced `.env`, but keep these
+# ignored so a leftover local file can never be committed.
+.env
+.env.*
+
+venv/
+# Local agent/tool config; the shared skill lives in docs/SKILL.md
+.commandcode/
+.claude/
+.cursor/
+.agents/
+# Visual Studio workspace metadata
+.vs/
+
+# Editable-install build metadata
+*.egg-info/
+
+# Generated pipeline output
+results.jsonl
+
+# Local labels and private data
+data/
+
+# Comparison artifacts (charts + measurements) are tracked deliberately: they are
+# the record of a benchmark run and are meant to be diffed and shared.
+# Nothing to ignore here — see plots/ in the repo.
+
+# Legacy OAuth credentials (the app now uses IMAP + an app password).
+# Kept ignored so stray secret/token files can never be committed.
+creds/
+token.json
+
+# Local sample mail corpus (not for source control)
+src/test_samples.py
