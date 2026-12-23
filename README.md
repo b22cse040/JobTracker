@@ -4,48 +4,52 @@
 
 `jobt` + an Agent Skill (`docs/SKILL.md`) let your coding agent read your job
 mail, understand what each message actually means, and hand you a clean table of
-where every application stands — applied, assessment, interview, rejection,
-offer, and what needs your attention — without you opening a single email.
+where every application stands: applied, assessment, interview, rejection,
+offer, and what needs your attention, without you opening a single email.
 
 ## Why use this skill
 
 - **Ask in plain English.** Say *"check the status of all my applications for
   the last week"* and the agent handles collection, classification, and the
   summary. No dashboard to open, no filters to write.
-- **Zero-shot — nothing to configure per company.** No rules, regexes,
-  spreadsheets, or labeled training data. A decision model reads each mail and
-  returns a structured status.
+- **Zero-shot: nothing to configure per company.** No rules, regexes,
+  spreadsheets, or labeled training data. A Decision model handles NER
+  (person, organization, role) and status classification for every mail.
 - **Every outcome in one table.** `Applied`, `Assessment`, `Interview`,
-  `Communication`, `Rejection`, `Offer` — plus an `action_required` flag so
+  `Communication`, `Rejection`, `Offer`, plus an `action_required` flag so
   invites and take-homes don't get buried.
 - **Only signal, no noise.** Newsletters, receipts, pay reports, Terms-of-Service
   reminders and CI alerts are gated out and skipped.
-- **Cheap enough to run every day.** A whole month of mail costs a fraction of
-  a cent — see below.
-- **Your mailbox stays yours.** Reads Gmail over IMAP with an app password — no
-  OAuth client, no token refresh. Secrets live in the OS keychain, results are
-  local JSONL, and you choose which model provider sees the message text.
+- **Cheap enough to run every day.** NER and classification run as Decision-model
+  queries instead of text generation, so a whole month of mail costs a fraction
+  of a cent. See below.
+- **Your mailbox stays yours.** Reads Gmail over IMAP with an app password, so
+  there is no OAuth client and no token refresh. Secrets live in the OS keychain,
+  results are local JSONL, and you choose which model provider sees the message
+  text.
 - **Spend stays under control.** Preview with `--dry-run` before spending a
   cent, cap with `--budget`, and throttle with `--concurrency`.
 - **Works with your agent.** A single portable `SKILL.md` for Command Code,
   Claude Code, and other Agent-Skills tools.
 - **Structured, append-only output.** Every relevant mail becomes one JSONL
-  record with company, role, status, action flag, and usage/cost — easy to
+  record with company, role, status, action flag, and usage/cost, easy to
   script, chart, or audit.
 
 ### Cost: a fraction of a cent per scan
 
 ![Cost to classify 40 mails](plots/comparison.png)
 
-Forty real mails classified through a decision model cost about **$0.002–0.003**
-(roughly a quarter of a cent). Asking through the Decisions API returns a
-calibrated probability per option, so there is no generated text to parse and no
-retry-prone JSON to repair.
+Forty real mails classified through Decision models cost about **$0.002 to
+$0.003** (roughly a quarter of a cent). NER (person, organization, role) and
+status selection are Decision-model queries: each returns a calibrated
+probability per option instead of generated text, so there is no long response
+to pay for and no retry-prone JSON to repair. That is what keeps the cost a
+fraction of a cent.
 
 ![Prediction quality against hand labels](plots/metrics.png)
 
-And it stays accurate: ~0.95 relevance accuracy and ~0.79–0.82 status macro F1
-against hand labels.
+And it stays accurate: ~0.95 relevance accuracy and ~0.79 to ~0.82 status macro
+F1 against hand labels.
 
 ## Install the skill
 
@@ -82,8 +86,8 @@ The editable install provides the `jobt` entry point.
 
 Model calls go through [SlowBurn](https://github.com/adivekar-utexas/slowburn),
 which owns concurrency limiting, retries, dollar budgeting and per-call cost
-accounting. SlowBurn must be installed **from a local checkout** — the published
-release predates the Decisions support this project relies on:
+accounting. SlowBurn must be installed **from a local checkout**, because the
+published release predates the Decisions support this project relies on:
 
 ```powershell
 pip install -e <path-to-slowburn>
@@ -114,7 +118,7 @@ jobt add model local=openai/gpt-6-luna --api-base https://gateway.example.com/v1
 jobt list
 ```
 
-`list` shows names, model ids, and whether a secret is stored — never the secret
+`list` shows names, model ids, and whether a secret is stored, never the secret
 itself. See `docs/registry.md` for the security model and rotation.
 
 **One key per provider, selected by the model id.** A model alias is bound to a
@@ -171,7 +175,7 @@ Each line of the result file is:
 {"email_id":"18c...","name":"Avery Chen","organizations":["Northwind Systems"],"roles":["Data Analyst"],"status":"Applied","action_required":false,"processed_at":1762771200.42,"text":"Dear Avery, ...","usage":{"requests":34,"input_tokens":18234,"output_tokens":0,"total_tokens":18234}}
 ```
 
-Only relevant mail is written — `Not-Relevant` messages are skipped. The runner
+Only relevant mail is written; `Not-Relevant` messages are skipped. The runner
 prints aggregate token usage and estimated USD cost when it finishes. Costs are
 the figures SlowBurn recorded per call, so they reflect what was actually
 billed rather than a local re-estimate.
@@ -199,23 +203,3 @@ keeps the documented default.
 | `JOBTRACKER_HOME` | `~/.jobtracker` | registry directory (not a secret) |
 
 A blank value counts as unset, so a setting can be disabled by emptying it.
-
-## Layout
-
-- `src/cli/` — `jobt`: parsing, collection and orchestration
-- `src/registry.py` — the user-level registry + keychain-backed secrets
-- `src/mail/` — `MailService` (auth + fetch + parse) and the IMAP `IMAPService`
-- `src/ner/` — `NERModel`, schema, and `models/` (the SlowBurn backend + prompts)
-- `src/dump/` — `ResultDump` and the JSONL `JSONResultDump`
-- `src/pipeline.py` — relevance gate + NER entry point, limit pool, key selection
-- `src/extract.py` — maps NER output onto the dump record
-- `src/usage.py` — per-request token/cost accounting and `price_for`
-- `main.py` — the only script in the repo root
-- `expt/` — baseline runners and the scripts that produced the plots in `plots/`
-- `plots/` — cost and quality charts referenced above
-
-## Docs
-
-- `docs/SKILL.md` — the agent workflow: install, configure, scan, report
-- `docs/registry.md` — registry and secret handling
-- `Onboarding.md` — full walkthrough
