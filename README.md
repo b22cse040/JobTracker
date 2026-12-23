@@ -7,6 +7,8 @@ mail, understand what each message actually means, and hand you a clean table of
 where every application stands: applied, assessment, interview, rejection,
 offer, and what needs your attention, without you opening a single email.
 
+<video src="docs/demo/jobtracker-process-demo.mp4" controls></video>
+
 ## Why use this skill
 
 - **Ask in plain English.** Say *"check the status of all my applications for

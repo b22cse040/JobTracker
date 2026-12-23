@@ -3,6 +3,8 @@
 docs/*
 !docs/SKILL.md
 !docs/registry.md
+!docs/demo/
+!docs/demo/jobtracker-process-demo.mp4
 
 # Exclude Python cache files
 __pycache__/
